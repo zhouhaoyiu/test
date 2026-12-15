@@ -12,7 +12,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "vue": "^3.5.39"
+    "vue": "^3.5.46"
   },
   "devDependencies": {
     "vite": "^8.1.6"
