@@ -23,3 +23,9 @@ jobs:
           cache: pnpm
       - run: pnpm --config.trust-lockfile=true install --frozen-lockfile
       - run: pnpm run build
+      - name: Install browser test driver
+        run: npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund --ignore-scripts playwright-core@1.66.1
+      - name: Run regression tests
+        env:
+          NODE_PATH: ${{ runner.temp }}/browser/node_modules
+        run: node --test tests/browser.test.cjs
